@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新潟観光SNS管理ダッシュボード</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>新潟観光SNS</h1>
+        <p>観光集客・投稿管理</p>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-target="home">ホーム</button>
+        <button class="nav-item" data-target="post-create">投稿作成</button>
+        <button class="nav-item" data-target="schedule">スケジュール設定</button>
+        <button class="nav-item" data-target="trends">トレンド分析</button>
+        <button class="nav-item" data-target="dashboard">結果ダッシュボード</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section class="page" id="home">
+        <div class="hero-card card">
+          <div class="hero-copy">
+            <p class="eyebrow">新潟の魅力をSNSで届ける</p>
+            <h2>観光情報の発信・予約・分析を1つで。</h2>
+            <p>AIで投稿文を自動生成し、観光客を増やすコンテンツを複数プラットフォームへ同時に配信できます。</p>
+            <div class="hero-actions">
+              <button class="button nav-item" data-target="post-create">観光PRをはじめる</button>
+              <button class="button button-secondary nav-item" data-target="schedule">予約投稿を確認</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box hero-stat">
+              <span>AI投稿</span>
+              <strong>1秒で生成</strong>
+            </div>
+            <div class="stat-box hero-stat">
+              <span>同時投稿</span>
+              <strong>最大4プラットフォーム</strong>
+            </div>
+            <div class="stat-box hero-stat">
+              <span>作業</span>
+              <strong>3ステップで完了</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card grid-3 feature-grid">
+          <div class="feature-card">
+            <h4>AI投稿文生成</h4>
+            <p>キーワードから新潟観光向けのタイトルとキャプションを自動生成します。</p>
+          </div>
+          <div class="feature-card">
+            <h4>複数投稿</h4>
+            <p>X・Instagram・TikTok・YouTube Shorts に同時投稿できます。</p>
+          </div>
+          <div class="feature-card">
+            <h4>予約管理</h4>
+            <p>投稿日時を設定し、観光キャンペーンを自動的に配信します。</p>
+          </div>
+        </div>
+      </section>
+      <section class="page hidden" id="post-create">
+        <div class="page-header">
+          <h2>観光PR投稿作成</h2>
+          <p>新潟の観光情報やイベントを届ける投稿を作成します。</p>
+        </div>
+
+        <div class="card grid-2">
+          <div class="form-panel">
+            <label>
+              投稿タイトル
+              <input type="text" id="post-title" placeholder="例：佐渡の夏祭り開催決定！" />
+            </label>
+            <label>
+              投稿本文
+              <textarea id="post-body" rows="6" placeholder="ここに観光PR用の投稿文を入力してください..."></textarea>
+            </label>
+            <label>
+              プロンプト（例：新潟の絶景、雪国体験）
+              <input type="text" id="post-prompt" placeholder="生成に使う観光キーワードを入力" />
+            </label>
+            <label>
+              画像添付
+              <input type="file" id="post-image" accept="image/*" />
+            </label>
+            <label>
+              動画添付
+              <input type="file" id="post-video" accept="video/*" />
+            </label>
+            <div class="field-row">
+              <label>
+                プラットフォーム
+                <select id="post-platform">
+                  <option value="X">X</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="YouTube Shorts">YouTube Shorts</option>
+                </select>
+              </label>
+              <label>
+                ハッシュタグ
+                <input type="text" id="post-tags" placeholder="#新潟 #観光 #夏旅" />
+              </label>
+            </div>
+            <button id="generate-ai" class="button">AI投稿文生成</button>
+            <button id="update-preview" class="button">プレビュー更新</button>
+          </div>
+
+          <div class="preview-panel">
+            <h3>投稿プレビュー</h3>
+            <div class="preview-card">
+              <p class="preview-platform" id="preview-platform">プラットフォーム：X</p>
+              <h4 id="preview-title">タイトルを入力してください</h4>
+              <p id="preview-body">ここに投稿本文が表示されます。</p>
+              <p class="preview-tags" id="preview-tags">#タグ #ここに #表示</p>
+              <div class="preview-attachments" id="preview-attachments"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="schedule">
+        <div class="page-header">
+          <h2>予約投稿設定</h2>
+          <p>観光PR投稿の日時を予約して、複数プラットフォームに同時配信します。</p>
+        </div>
+
+        <div class="card">
+          <div class="form-panel">
+            <label>
+              予約タイトル
+              <input type="text" id="schedule-title" placeholder="例：秋の雪国フェア告知" />
+            </label>
+            <label>
+              投稿日時
+              <input type="datetime-local" id="schedule-datetime" />
+            </label>
+            <div class="checkbox-row">
+              <label><input type="checkbox" value="X" checked /> X</label>
+              <label><input type="checkbox" value="Instagram" checked /> Instagram</label>
+              <label><input type="checkbox" value="TikTok" /> TikTok</label>
+              <label><input type="checkbox" value="YouTube Shorts" /> YouTube Shorts</label>
+            </div>
+            <button id="add-schedule" class="button">予約を追加</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>予約一覧</h3>
+          <table class="schedule-table">
+            <thead>
+              <tr><th>タイトル</th><th>日時</th><th>プラットフォーム</th><th>ステータス</th></tr>
+            </thead>
+            <tbody id="schedule-list">
+              <tr><td colspan="4" class="empty">まだ予約はありません。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page hidden" id="trends">
+        <div class="page-header">
+          <h2>トレンド分析表示</h2>
+          <p>観光客が反応するハッシュタグや人気ワードをチェックします。</p>
+        </div>
+
+        <div class="card grid-3">
+          <div class="stat-card">
+            <h4>人気ハッシュタグ</h4>
+            <ul class="trend-list" id="trend-hashtags">
+              <li>#新潟旅</li>
+              <li>#雪国体験</li>
+              <li>#絶景スポット</li>
+            </ul>
+          </div>
+          <div class="stat-card">
+            <h4>エンゲージメント上昇</h4>
+            <ul class="trend-list" id="trend-topics">
+              <li>田園風景</li>
+              <li>港町グルメ</li>
+              <li>温泉旅館</li>
+            </ul>
+          </div>
+          <div class="stat-card">
+            <h4>投稿時間帯の提案</h4>
+            <p class="insight">夕方〜夜の観光情報投稿が注目されやすいです。</p>
+            <p class="insight">週末前の告知投稿で反応率が上がります。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="dashboard">
+        <div class="page-header">
+          <h2>投稿結果ダッシュボード</h2>
+          <p>投稿パフォーマンスと履歴を可視化します。</p>
+        </div>
+
+        <div class="card grid-4 stats-grid">
+          <div class="stat-box"><span>いいね</span><strong>1,284</strong></div>
+          <div class="stat-box"><span>リーチ</span><strong>23,470</strong></div>
+          <div class="stat-box"><span>保存</span><strong>398</strong></div>
+          <div class="stat-box"><span>クリック数</span><strong>1,120</strong></div>
+        </div>
+
+        <div class="card compare-card">
+          <h3>投稿比較</h3>
+          <p>過去の投稿を並べて、どちらが改善できているか確認できます。</p>
+          <div class="field-row">
+            <label>
+              投稿A
+              <select id="compare-post-a"></select>
+            </label>
+            <label>
+              投稿B
+              <select id="compare-post-b"></select>
+            </label>
+          </div>
+          <button id="compare-posts" class="button">比較する</button>
+          <div id="compare-result" class="compare-result"></div>
+        </div>
+
+        <div class="card">
+          <h3>投稿履歴</h3>
+          <table class="history-table">
+            <thead>
+              <tr><th>日時</th><th>タイトル</th><th>プラットフォーム</th><th>結果</th></tr>
+            </thead>
+            <tbody id="history-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
